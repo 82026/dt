@@ -2,12 +2,12 @@
 <html class="light scroll-smooth" lang="en">
 <head>
 <meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>GOGORO Rental - Urban Smart Mobility</title>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>DT Rental - Blueprint Store | Gogoro Urban Smart Mobility</title>
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <!-- Material Symbols -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
 <style>
@@ -89,14 +89,14 @@
                         "gutter": "24px"
                     },
                     "fontFamily": {
-                        "label-md": ["Plus Jakarta Sans"],
-                        "body-sm": ["Plus Jakarta Sans"],
-                        "headline-md": ["Montserrat"],
-                        "headline-lg": ["Montserrat"],
-                        "body-md": ["Plus Jakarta Sans"],
-                        "headline-sm": ["Montserrat"],
-                        "headline-lg-mobile": ["Montserrat"],
-                        "body-lg": ["Plus Jakarta Sans"]
+                        "label-md": ["Plus Jakarta Sans", "'Noto Sans TC'", "'PingFang TC'", "'Microsoft JhengHei'", "sans-serif"],
+                        "body-sm": ["Plus Jakarta Sans", "'Noto Sans TC'", "'PingFang TC'", "'Microsoft JhengHei'", "sans-serif"],
+                        "headline-md": ["Montserrat", "'Noto Sans TC'", "'PingFang TC'", "'Microsoft JhengHei'", "sans-serif"],
+                        "headline-lg": ["Montserrat", "'Noto Sans TC'", "'PingFang TC'", "'Microsoft JhengHei'", "sans-serif"],
+                        "body-md": ["Plus Jakarta Sans", "'Noto Sans TC'", "'PingFang TC'", "'Microsoft JhengHei'", "sans-serif"],
+                        "headline-sm": ["Montserrat", "'Noto Sans TC'", "'PingFang TC'", "'Microsoft JhengHei'", "sans-serif"],
+                        "headline-lg-mobile": ["Montserrat", "'Noto Sans TC'", "'PingFang TC'", "'Microsoft JhengHei'", "sans-serif"],
+                        "body-lg": ["Plus Jakarta Sans", "'Noto Sans TC'", "'PingFang TC'", "'Microsoft JhengHei'", "sans-serif"]
                     },
                     "fontSize": {
                         "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
@@ -154,22 +154,24 @@
             transition: opacity 0.3s ease;
             filter: blur(2px);
         }
-        .rainbow-hover:hover::before {
-            opacity: 1;
-            animation: rainbowBorder 2s linear infinite;
+        @media (hover: hover) {
+            .rainbow-hover:hover::before {
+                opacity: 1;
+                animation: rainbowBorder 2s linear infinite;
+            }
+            .rainbow-hover:hover {
+                transform: scale(1.02);
+                border-color: transparent;
+            }
         }
         @keyframes rainbowBorder {
             0% { background-position: 0% 50%; }
             100% { background-position: 200% 50%; }
         }
-        .rainbow-hover:hover {
-            transform: scale(1.02);
-            border-color: transparent;
-        }
         @keyframes slideInLeft {
             from {
                 opacity: 0;
-                transform: translateX(-50px);
+                transform: translateX(-32px);
             }
             to {
                 opacity: 1;
@@ -177,428 +179,573 @@
             }
         }
         .slide-in-left {
-            animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: slideInLeft 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
         .slide-card {
             opacity: 0;
         }
+        @media (prefers-reduced-motion: reduce) {
+            .slide-card {
+                opacity: 1;
+            }
+            .slide-in-left {
+                animation: none;
+                opacity: 1;
+            }
+        }
     </style>
 </head>
-<body class="text-on-surface font-body-md antialiased min-h-screen flex flex-col bg-surface-container-lowest" style="background-color: rgb(255, 255, 255);">
-    
-<nav class="sticky top-0 z-50 bg-surface border-b border-surface-container-highest shadow-sm w-full">
-<div class="flex justify-between items-center px-md lg:px-xl h-20 w-full max-w-container-max mx-auto">
-<a class="font-headline-sm text-headline-sm font-bold text-primary flex items-center gap-xs tracking-tight hover:opacity-80 transition-opacity" href="#">
-<img alt="GOGORO 租車" class="h-[40px] w-auto object-contain rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt9qvrLHv4qAs14PzmzPYaqtc1z0x92YCjxQ24-eTH7BqZ6BIDlC-tuQrMrZVy_REusiAB7e95XuJcKWAdHSq78203Frs4H4IJ5yrMXuZKTDep5vOo6YS8kSLxD5flD5UALSKcstPNmJdSjN6HbiCQvrclwuCDvBxlLzSt6V7Lwn1C_JIict_iXOVt7QkSaAfW-ddho_psLV4H6IevR6dWgsCHoD2IQEDfzEWCfLGU8COTGJxuq4BUG_g6-piJY4SNxGiXs1Du8Ks">
+<body class="text-on-surface font-body-md antialiased min-h-screen flex flex-col bg-surface-container-lowest overflow-x-hidden" style="background-color: rgb(255, 255, 255);">
+
+<nav class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md border-b border-surface-container-highest shadow-sm w-full relative">
+<div class="flex justify-between items-center px-4 sm:px-5 md:px-md lg:px-xl h-16 md:h-20 w-full max-w-container-max mx-auto">
+<a class="font-headline-sm text-headline-sm font-bold text-primary flex items-center gap-2 tracking-tight hover:opacity-80 transition-opacity flex-shrink-0" href="#">
+<img alt="DT Rental GOGORO" class="h-9 md:h-[40px] w-auto object-contain rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt9qvrLHv4qAs14PzmzPYaqtc1z0x92YCjxQ24-eTH7BqZ6BIDlC-tuQrMrZVy_REusiAB7e95XuJcKWAdHSq78203Frs4H4IJ5yrMXuZKTDep5vOo6YS8kSLxD5flD5UALSKcstPNmJdSjN6HbiCQvrclwuCDvBxlLzSt6V7Lwn1C_JIict_iXOVt7QkSaAfW-ddho_psLV4H6IevR6dWgsCHoD2IQEDfzEWCfLGU8COTGJxuq4BUG_g6-piJY4SNxGiXs1Du8Ks">
+<span class="md:hidden font-headline-sm text-[17px] font-bold text-on-surface tracking-tight whitespace-nowrap">DT Rental</span>
 </a>
-<div class="hidden md:flex items-center gap-md font-body-md text-body-md absolute left-1/2 -translate-x-1/2">
+<div class="hidden md:flex items-center gap-sm lg:gap-md font-body-md text-body-md absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
 <a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200 px-sm py-xs rounded-DEFAULT font-medium" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200 px-sm py-xs rounded-DEFAULT font-medium" href="#pricing">Pricing</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200 px-sm py-xs rounded-DEFAULT font-medium" href="#models">Fleet</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200 px-sm py-xs rounded-DEFAULT font-medium" href="#locations">Locations</a>
-<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200 px-sm py-xs rounded-DEFAULT font-medium" href="#contact">Contact Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200 px-sm py-xs rounded-DEFAULT font-medium" href="#contact">Contact</a>
 <a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low duration-200 px-sm py-xs rounded-DEFAULT font-medium" href="#faq">FAQ</a>
 </div>
-<div class="flex items-center space-x-md">
-<a href="https://line.me/ti/p/~@dt2018" target="_blank" class="bg-white border border-outline-variant text-on-surface font-body-md text-body-md font-bold px-6 py-sm rounded-full shadow-sm flex items-center justify-center rainbow-hover">
+<div class="flex items-center gap-2 md:gap-md">
+<a href="https://line.me/ti/p/~@dt2018" target="_blank" rel="noopener noreferrer" class="hidden sm:flex bg-white border border-outline-variant text-on-surface font-body-sm md:font-body-md text-body-sm md:text-body-md font-bold px-4 md:px-6 py-2 md:py-sm rounded-full shadow-sm items-center justify-center whitespace-nowrap rainbow-hover">
 Book Now
 </a>
-<button onclick="window.location.href='index.html'" class="bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md font-bold px-sm py-sm rounded-lg hover:scale-95 transition-transform duration-100 shadow-sm flex items-center gap-xs">
-<span class="material-symbols-outlined text-[20px]">language</span> 中文
+<button type="button" onclick="window.location.href='index.html'" class="bg-surface-container-lowest border border-outline-variant text-on-surface font-body-sm md:font-body-md text-body-sm md:text-body-md font-bold px-2.5 py-1.5 md:px-sm md:py-sm rounded-lg active:scale-95 md:hover:scale-95 transition-transform duration-100 shadow-sm flex items-center gap-1 whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] md:text-[20px]">language</span> 中文
 </button>
-<button class="md:hidden text-on-surface p-sm rounded-full hover:bg-surface-container-low transition-all duration-200">
-<span class="material-symbols-outlined">menu</span>
+<button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 flex items-center justify-center text-on-surface rounded-lg hover:bg-surface-container-low active:bg-surface-container transition-colors duration-200">
+<span id="mobile-menu-icon" class="material-symbols-outlined text-[26px]">menu</span>
 </button>
 </div>
+</div>
+<!-- Mobile Dropdown Drawer -->
+<div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-surface-container-lowest border-b border-surface-container-highest shadow-[0_12px_32px_rgba(0,0,0,0.10)] px-5 py-4 z-50">
+<div class="grid grid-cols-2 gap-2 mb-4">
+<a href="#" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-medium text-body-sm active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px] text-primary">home</span>Home
+</a>
+<a href="#about" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-medium text-body-sm active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px] text-primary">verified</span>About Us
+</a>
+<a href="#pricing" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-medium text-body-sm active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px] text-primary">payments</span>Pricing
+</a>
+<a href="#models" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-medium text-body-sm active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px] text-primary">electric_moped</span>Fleet
+</a>
+<a href="#how-it-works" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-medium text-body-sm active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px] text-primary">rule</span>Requirements
+</a>
+<a href="#locations" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-medium text-body-sm active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px] text-primary">location_on</span>Locations
+</a>
+<a href="#contact" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-medium text-body-sm active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px] text-primary">forum</span>Contact
+</a>
+<a href="#faq" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center gap-2 px-3 rounded-lg bg-surface-container-low text-on-surface font-medium text-body-sm active:bg-surface-container">
+<span class="material-symbols-outlined text-[18px] text-primary">help</span>FAQ
+</a>
+</div>
+<a href="https://line.me/ti/p/~@dt2018" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu()" class="w-full min-h-[48px] bg-primary text-on-primary font-bold rounded-xl flex items-center justify-center gap-2 shadow-sm active:opacity-90">
+<span class="material-symbols-outlined text-[20px]">chat</span> Book via LINE (@dt2018)
+</a>
 </div>
 </nav>
+<div id="mobile-menu-backdrop" class="hidden md:hidden fixed inset-0 top-16 bg-black/25 backdrop-blur-[2px] z-[45]" onclick="closeMobileMenu()"></div>
 
     <main class="flex-grow">
         <div id="hero" class="relative">
-            
-<!-- Hero Section (Full Width Image) -->
-<section class="w-full sticky top-20 h-[60vh] md:h-[80vh] overflow-hidden -z-10">
-<img src="dt1.jpg" alt="DT Rental 藍晒圖店" class="w-full h-full object-cover">
+
+<!-- Hero Section (Responsive Banner) -->
+<section class="w-full relative z-0 aspect-[16/7] sm:aspect-[21/9] md:aspect-auto md:sticky md:top-20 md:h-[80vh] md:-z-10 overflow-hidden bg-inverse-surface">
+<img src="dt1.jpg" alt="DT Rental Blueprint Store" class="w-full h-full object-cover object-center">
 </section>
+
+<!-- Mobile Hero Quick-Summary Card -->
+<section class="md:hidden relative z-10 bg-surface-container-lowest border-b border-surface-container-highest px-5 py-5">
+<div class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-primary bg-primary-fixed/30 px-2.5 py-1 rounded-full mb-2.5">
+<span class="material-symbols-outlined text-[15px]">electric_moped</span>
+Tainan Blueprint Store
+</div>
+<h1 class="font-headline-sm text-[22px] leading-snug font-bold text-on-surface mb-3">
+Explore Tainan effortlessly with no ID deposit
+</h1>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="inline-flex items-center gap-1 text-[12px] font-semibold text-on-surface-variant bg-surface-container-low border border-surface-container-highest px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-primary">sell</span>From $600 / day
+</span>
+<span class="inline-flex items-center gap-1 text-[12px] font-semibold text-on-surface-variant bg-surface-container-low border border-surface-container-highest px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-secondary">route</span>Unlimited Mileage
+</span>
+<span class="inline-flex items-center gap-1 text-[12px] font-semibold text-on-surface-variant bg-surface-container-low border border-surface-container-highest px-2.5 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px] text-primary">battery_charging_full</span>Free Battery Swaps
+</span>
+</div>
+<div class="flex items-center gap-2.5">
+<a href="https://line.me/ti/p/~@dt2018" target="_blank" rel="noopener noreferrer" class="flex-1 min-h-[48px] bg-primary text-on-primary font-bold px-4 py-3 rounded-xl text-center flex items-center justify-center gap-1.5 shadow-sm active:opacity-90">
+<span class="material-symbols-outlined text-[20px]">chat</span>Book via LINE
+</a>
+<a href="#pricing" class="min-h-[48px] px-4 py-3 rounded-xl border border-outline-variant text-on-surface font-semibold whitespace-nowrap flex items-center justify-center active:bg-surface-container-low">
+Pricing
+</a>
+</div>
+</section>
+
 <!-- Bento Grid Value Proposition -->
-<section class="bg-surface-container-low dark:bg-surface-dim py-xl lg:py-[100px] relative z-10">
-<div class="w-full max-w-container-max mx-auto px-md lg:px-xl">
-<div class="mb-xl text-left w-full">
-<h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-sm">ABOUT US</h2>
-<p class="font-body-md text-on-surface-variant max-w-2xl">Reasonable and affordable prices, enjoy more transparent and reliable services.</p>
+<section id="about" class="scroll-mt-16 md:scroll-mt-20 bg-surface-container-low dark:bg-surface-dim py-10 md:py-xl lg:py-[100px] relative z-10">
+<div class="w-full max-w-container-max mx-auto px-5 md:px-md lg:px-xl">
+<div class="mb-6 md:mb-xl text-left w-full">
+<h2 class="font-headline-md text-[24px] md:text-headline-md font-bold text-on-surface mb-1.5 md:mb-sm">ABOUT US</h2>
+<p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant max-w-2xl">Reasonable and affordable prices, enjoy more transparent and reliable services.</p>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md lg:gap-lg">
+<div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-md lg:gap-lg">
 <!-- Card 1 -->
-<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
-<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-md hover:scale-110 duration-300 transition-transform">
-<span class="material-symbols-outlined text-headline-md">electric_moped</span>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 md:p-md border border-surface-container-highest flex flex-col items-start md:hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-2.5 md:mb-md md:hover:scale-110 duration-300 transition-transform">
+<span class="material-symbols-outlined text-[22px] md:text-headline-md">electric_moped</span>
 </div>
-<h3 class="font-headline-sm font-bold text-on-surface mb-xs">Gogoro Dual Battery Models</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">All models are Gogoro dual-battery scooters (equivalent to 125cc with ample power).</p>
+<h3 class="font-headline-sm text-[15px] sm:text-base md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs leading-snug">Gogoro Dual Battery Models</h3>
+<p class="font-body-sm text-[12px] sm:text-body-sm text-on-surface-variant leading-relaxed">All models are Gogoro dual-battery scooters (equivalent to 125cc with ample power).</p>
 </div>
 <!-- Card 2 -->
-<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
-<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-md hover:scale-110 duration-300 transition-transform">
-<span class="material-symbols-outlined text-headline-md">route</span>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 md:p-md border border-surface-container-highest flex flex-col items-start md:hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-2.5 md:mb-md md:hover:scale-110 duration-300 transition-transform">
+<span class="material-symbols-outlined text-[22px] md:text-headline-md">route</span>
 </div>
-<h3 class="font-headline-sm font-bold text-on-surface mb-xs">Unlimited Mileage in Greater Tainan</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed"></p>
+<h3 class="font-headline-sm text-[15px] sm:text-base md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs leading-snug">Unlimited Mileage in Greater Tainan</h3>
+<p class="font-body-sm text-[12px] sm:text-body-sm text-on-surface-variant leading-relaxed">Explore Tainan city and nearby attractions with zero mileage fees.</p>
 </div>
 <!-- Card 3 -->
-<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
-<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-md hover:scale-110 duration-300 transition-transform">
-<span class="material-symbols-outlined text-headline-md">support_agent</span>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 md:p-md border border-surface-container-highest flex flex-col items-start md:hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-2.5 md:mb-md md:hover:scale-110 duration-300 transition-transform">
+<span class="material-symbols-outlined text-[22px] md:text-headline-md">support_agent</span>
 </div>
-<h3 class="font-headline-sm font-bold text-on-surface mb-xs">In-Store Expert Training</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">Immediate response to any issues.</p>
+<h3 class="font-headline-sm text-[15px] sm:text-base md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs leading-snug">In-Store Expert Training</h3>
+<p class="font-body-sm text-[12px] sm:text-body-sm text-on-surface-variant leading-relaxed">Immediate response to any issues.</p>
 </div>
 <!-- Card 4 -->
-<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
-<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-md hover:scale-110 duration-300 transition-transform">
-<span class="material-symbols-outlined text-headline-md">id_card</span>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 md:p-md border border-surface-container-highest flex flex-col items-start md:hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-2.5 md:mb-md md:hover:scale-110 duration-300 transition-transform">
+<span class="material-symbols-outlined text-[22px] md:text-headline-md">id_card</span>
 </div>
-<h3 class="font-headline-sm font-bold text-on-surface mb-xs">No ID Deposit Required</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">Verification of heavy motorcycle license is sufficient.</p>
+<h3 class="font-headline-sm text-[15px] sm:text-base md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs leading-snug">No ID Deposit Required</h3>
+<p class="font-body-sm text-[12px] sm:text-body-sm text-on-surface-variant leading-relaxed">Verification of heavy motorcycle license is sufficient.</p>
 </div>
 <!-- Card 5 -->
-<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
-<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-md hover:scale-110 duration-300 transition-transform">
-<span class="material-symbols-outlined text-headline-md">cleaning_services</span>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 md:p-md border border-surface-container-highest flex flex-col items-start md:hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-2.5 md:mb-md md:hover:scale-110 duration-300 transition-transform">
+<span class="material-symbols-outlined text-[22px] md:text-headline-md">cleaning_services</span>
 </div>
-<h3 class="font-headline-sm font-bold text-on-surface mb-xs">Daily Vehicle Cleaning & Inspection</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">Excellent and stable vehicle condition guaranteed.</p>
+<h3 class="font-headline-sm text-[15px] sm:text-base md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs leading-snug">Daily Cleaning &amp; Inspection</h3>
+<p class="font-body-sm text-[12px] sm:text-body-sm text-on-surface-variant leading-relaxed">Excellent and stable vehicle condition guaranteed.</p>
 </div>
 <!-- Card 6 -->
-<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
-<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-md hover:scale-110 duration-300 transition-transform">
-<span class="material-symbols-outlined text-headline-md">shield</span>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 md:p-md border border-surface-container-highest flex flex-col items-start md:hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-2.5 md:mb-md md:hover:scale-110 duration-300 transition-transform">
+<span class="material-symbols-outlined text-[22px] md:text-headline-md">shield</span>
 </div>
-<h3 class="font-headline-sm font-bold text-on-surface mb-xs">Vehicle Damage Peace of Mind Plan</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">We offer the Vehicle Damage Peace of Mind Plan. For just an additional 100, you can enjoy a worry-free trip!</p>
+<h3 class="font-headline-sm text-[15px] sm:text-base md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs leading-snug">Damage Peace of Mind Plan</h3>
+<p class="font-body-sm text-[12px] sm:text-body-sm text-on-surface-variant leading-relaxed">Add optional damage protection for just NT$100 for a worry-free trip.</p>
 </div>
 <!-- Card 7 -->
-<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
-<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-md hover:scale-110 duration-300 transition-transform">
-<span class="material-symbols-outlined text-headline-md">sports_motorsports</span>
+<div class="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 md:p-md border border-surface-container-highest flex flex-col items-start md:hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-2.5 md:mb-md md:hover:scale-110 duration-300 transition-transform">
+<span class="material-symbols-outlined text-[22px] md:text-headline-md">sports_motorsports</span>
 </div>
-<h3 class="font-headline-sm font-bold text-on-surface mb-xs">Daily Helmet Sterilization</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">Daily sterilized helmets with disposable pads and liners, visible hygiene.</p>
+<h3 class="font-headline-sm text-[15px] sm:text-base md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs leading-snug">Daily Helmet Sterilization</h3>
+<p class="font-body-sm text-[12px] sm:text-body-sm text-on-surface-variant leading-relaxed">Daily sterilized helmets with disposable pads and liners, visible hygiene.</p>
 </div>
-<!-- Card 9 -->
-<div class="bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col items-start hover:-translate-y-1 transition-transform duration-300">
-<div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-md hover:scale-110 duration-300 transition-transform">
-<span class="material-symbols-outlined text-headline-md">event_available</span>
+<!-- Card 8 -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 sm:p-4 md:p-md border border-surface-container-highest flex flex-col items-start md:hover:-translate-y-1 transition-transform duration-300">
+<div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-2.5 md:mb-md md:hover:scale-110 duration-300 transition-transform">
+<span class="material-symbols-outlined text-[22px] md:text-headline-md">event_available</span>
 </div>
-<h3 class="font-headline-sm font-bold text-on-surface mb-xs">Hassle-Free Booking</h3>
-<p class="font-body-sm text-on-surface-variant leading-relaxed">Pre-book to ensure availability during peak holidays, saving time.</p>
+<h3 class="font-headline-sm text-[15px] sm:text-base md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs leading-snug">Hassle-Free Booking</h3>
+<p class="font-body-sm text-[12px] sm:text-body-sm text-on-surface-variant leading-relaxed">Pre-book to ensure availability during peak holidays, saving time.</p>
 </div>
 </div>
 </div>
 </section>
 
         </div>
-        <div id="fleet" class="pt-20 -mt-20"> <!-- offset for sticky nav -->
+
+        <div id="fleet" class="relative z-10 bg-surface-container-lowest">
 <!-- Pricing Section (Bento Grid Style) -->
-<section class="w-full bg-surface-container-low py-xl border-t border-surface-container-highest">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-center max-w-container-max mx-auto px-md lg:px-xl">
-<div class="lg:col-span-5 mb-lg lg:mb-0 text-left w-full">
-<h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-sm">Transparent Pricing</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Flat rate. No hidden fees. Charging included.</p>
+<section id="pricing" class="scroll-mt-16 md:scroll-mt-20 w-full bg-surface-container-low py-10 md:py-xl border-t border-surface-container-highest">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-lg items-center max-w-container-max mx-auto px-5 md:px-md lg:px-xl">
+<div class="lg:col-span-5 text-left w-full">
+<h2 class="font-headline-md text-[24px] md:text-headline-md font-bold text-on-surface mb-1.5 md:mb-sm">Transparent Pricing</h2>
+<p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant">Flat rate. No hidden fees. Battery swaps included.</p>
 </div>
-<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-md w-full">
+<div class="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-md w-full">
 <!-- Daily Standard -->
-<div class="bg-surface-container-lowest border border-primary-container rounded-xl p-4 flex flex-col items-center text-center relative overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:scale-105 transition-all duration-300">
+<div class="bg-surface-container-lowest border border-primary-container rounded-xl pt-8 pb-4 px-3 sm:p-5 flex flex-col items-center text-center relative overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.04)] md:hover:scale-105 transition-all duration-300">
 <div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
-<span class="absolute top-2 right-2 text-white text-[10px] font-bold bg-primary-container px-2 py-1 rounded-full">Regular</span>
-<span class="material-symbols-outlined text-primary mb-2 text-[24px]">today</span>
-<h3 class="font-body-md text-body-md text-on-surface-variant mb-1">Daily Rate</h3>
-<div class="text-2xl font-bold text-on-surface">$700</div>
-<p class="text-xs text-on-surface-variant mt-3 border-t border-surface-container-high w-full pt-3">Mandatory insurance included.</p>
+<span class="absolute top-2.5 right-2.5 text-on-primary text-[11px] font-bold bg-primary px-2.5 py-0.5 rounded-full">Regular</span>
+<span class="material-symbols-outlined text-primary mb-2 text-[26px]">today</span>
+<h3 class="font-body-sm md:font-body-md text-body-sm md:text-body-md font-medium text-on-surface-variant mb-1">Daily Rate</h3>
+<div class="flex items-baseline justify-center gap-1">
+<span class="text-3xl sm:text-4xl font-bold text-on-surface tracking-tight">$700</span>
+<span class="text-xs sm:text-sm text-on-surface-variant font-medium">/ day</span>
+</div>
+<p class="text-[12px] text-on-surface-variant mt-3 border-t border-surface-container-high w-full pt-3 leading-relaxed">Mandatory insurance included.</p>
 </div>
 <!-- Partner Hotel -->
-<div class="bg-surface-container-lowest border border-secondary rounded-xl p-4 flex flex-col items-center text-center hover:scale-105 transition-all duration-300 relative overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
+<div class="bg-surface-container-lowest border border-secondary rounded-xl pt-8 pb-4 px-3 sm:p-5 flex flex-col items-center text-center md:hover:scale-105 transition-all duration-300 relative overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.04)]">
 <div class="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
-<span class="absolute top-2 right-2 text-white text-[10px] font-bold bg-secondary-container px-2 py-1 rounded-full">Exclusive</span>
-<span class="material-symbols-outlined text-secondary mb-2 text-[24px]">hotel</span>
-<h3 class="font-body-md text-body-md text-on-surface-variant mb-1">Partner Hotels</h3>
-<div class="text-2xl font-bold text-on-surface">$600</div>
-<p class="text-xs text-on-surface-variant mt-3 border-t border-surface-container-high w-full pt-3">Enjoy special rates when you stay at our Partner Hotels.</p>
+<span class="absolute top-2.5 right-2.5 text-on-secondary text-[11px] font-bold bg-secondary px-2.5 py-0.5 rounded-full">Exclusive</span>
+<span class="material-symbols-outlined text-secondary mb-2 text-[26px]">hotel</span>
+<h3 class="font-body-sm md:font-body-md text-body-sm md:text-body-md font-medium text-on-surface-variant mb-1">Partner Hotels</h3>
+<div class="flex items-baseline justify-center gap-1">
+<span class="text-3xl sm:text-4xl font-bold text-secondary tracking-tight">$600</span>
+<span class="text-xs sm:text-sm text-on-surface-variant font-medium">/ day</span>
+</div>
+<p class="text-[12px] text-on-surface-variant mt-3 border-t border-surface-container-high w-full pt-3 leading-relaxed">Special rate for partner hotel guests.</p>
 </div>
 </div>
 </div>
 </section>
 
-<!-- Hero Section -->
-<section id="models" class="scroll-mt-20 w-full max-w-container-max mx-auto px-md lg:px-xl pt-xl pb-xl flex flex-col">
+<!-- Gogoro 2 Models Section -->
+<section id="models" class="scroll-mt-16 md:scroll-mt-20 w-full max-w-container-max mx-auto px-5 md:px-md lg:px-xl py-10 md:py-xl flex flex-col">
     <!-- Title -->
-    <div class="text-left mb-lg w-full">
-        <h1 class="font-headline-md text-headline-md font-bold text-on-surface mb-sm w-full">Gogoro 2 Series Overview</h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl w-full">A classic bestseller, the perfect choice for urban commuting.</p>
+    <div class="text-left mb-6 md:mb-lg w-full">
+        <h2 class="font-headline-md text-[24px] md:text-headline-md font-bold text-on-surface mb-1.5 md:mb-sm w-full">Gogoro 2 Series Overview</h2>
+        <p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl w-full">A classic bestseller, the perfect choice for urban commuting.</p>
     </div>
-    
+
     <!-- Cards Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 md:gap-lg items-stretch w-full">
         <!-- Left: Photo Card -->
         <div class="lg:col-span-5 w-full flex">
-            <article class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-[16px] p-md flex flex-col transition-all duration-300 hover:shadow-[0px_4px_20px_rgba(0,0,0,0.04)] hover:-translate-y-1 group">
-                <div class="w-full aspect-[4/3] rounded-lg bg-surface-container-low mb-md overflow-hidden relative">
-                    <img alt="Gogoro 2 scooter" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="dt2.jpg">
+            <article class="w-full bg-surface-container-lowest border border-surface-container-highest rounded-[16px] p-4 md:p-md flex flex-col transition-all duration-300 md:hover:shadow-[0px_4px_20px_rgba(0,0,0,0.04)] md:hover:-translate-y-1 group">
+                <div class="w-full aspect-[4/3] rounded-lg bg-surface-container-low mb-4 md:mb-md overflow-hidden relative">
+                    <img alt="Gogoro 2 electric scooter" class="w-full h-full object-cover transition-transform duration-500 md:group-hover:scale-110" src="dt2.jpg">
                 </div>
-                <div class="flex-grow flex flex-col text-center">
-                    <h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Gogoro 2</h2>
-                    <p class="font-body-md text-body-md text-on-surface-variant">The Gogoro 2 series offers an excellent riding experience and range. Whether for daily commuting or city exploration, it provides the most comfortable journey.</p>
+                <div class="flex-grow flex flex-col text-left md:text-center">
+                    <h3 class="font-headline-md text-[22px] md:text-headline-md font-bold text-on-surface mb-1.5 md:mb-sm">Gogoro 2</h3>
+                    <p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant leading-relaxed">The Gogoro 2 series offers an excellent riding experience and range. Whether for daily commuting or city exploration, it provides the most comfortable journey.</p>
                 </div>
             </article>
         </div>
-        
+
         <!-- Right: 3 Feature Cards -->
-        <div class="lg:col-span-7 flex flex-col gap-md">
+        <div class="lg:col-span-7 flex flex-col gap-3 md:gap-md">
             <!-- Feature 1 -->
-            <div class="slide-card flex-1 bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-md hover:-translate-y-1 transition-transform duration-300">
-                <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex-shrink-0 flex items-center justify-center hover:scale-110 duration-300 transition-transform">
-                    <span class="material-symbols-outlined text-headline-md">battery_charging_full</span>
+            <div class="slide-card flex-1 bg-surface-container-lowest rounded-xl p-4 md:p-md border border-surface-container-highest flex flex-row items-start text-left gap-3.5 md:gap-md md:hover:-translate-y-1 transition-transform duration-300">
+                <div class="w-11 h-11 md:w-12 md:h-12 rounded-full bg-primary-container text-on-primary-container flex-shrink-0 flex items-center justify-center md:hover:scale-110 duration-300 transition-transform">
+                    <span class="material-symbols-outlined text-[24px] md:text-headline-md">battery_charging_full</span>
                 </div>
-                <div class="flex flex-col justify-center h-full">
-                    <h3 class="font-headline-sm font-bold text-on-surface mb-xs">Unlimited Range</h3>
+                <div class="flex flex-col justify-center min-w-0">
+                    <h3 class="font-headline-sm text-[17px] md:text-headline-sm font-bold text-on-surface mb-1">Unlimited Range</h3>
                     <p class="font-body-sm text-on-surface-variant leading-relaxed">Swap batteries in seconds at hundreds of GoStations citywide. Never wait to charge again.</p>
                 </div>
             </div>
             <!-- Feature 2 -->
-            <div class="slide-card flex-1 bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-md hover:-translate-y-1 transition-transform duration-300">
-                <div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex-shrink-0 flex items-center justify-center hover:scale-110 duration-300 transition-transform">
-                    <span class="material-symbols-outlined text-headline-md">luggage</span>
+            <div class="slide-card flex-1 bg-surface-container-lowest rounded-xl p-4 md:p-md border border-surface-container-highest flex flex-row items-start text-left gap-3.5 md:gap-md md:hover:-translate-y-1 transition-transform duration-300">
+                <div class="w-11 h-11 md:w-12 md:h-12 rounded-full bg-secondary-container text-on-secondary-container flex-shrink-0 flex items-center justify-center md:hover:scale-110 duration-300 transition-transform">
+                    <span class="material-symbols-outlined text-[24px] md:text-headline-md">luggage</span>
                 </div>
-                <div class="flex flex-col justify-center h-full">
-                    <h3 class="font-headline-sm font-bold text-on-surface mb-xs">Large Storage Space</h3>
+                <div class="flex flex-col justify-center min-w-0">
+                    <h3 class="font-headline-sm text-[17px] md:text-headline-sm font-bold text-on-surface mb-1">Large Storage Space</h3>
                     <p class="font-body-sm text-on-surface-variant leading-relaxed">Extra-large storage space easily accommodates two half-face helmets and personal items.</p>
                 </div>
             </div>
             <!-- Feature 3 -->
-            <div class="slide-card flex-1 bg-surface-container-lowest rounded-xl p-md border border-surface-container-highest flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-md hover:-translate-y-1 transition-transform duration-300">
-                <div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex-shrink-0 flex items-center justify-center hover:scale-110 duration-300 transition-transform">
-                    <span class="material-symbols-outlined text-headline-md">nature_people</span>
+            <div class="slide-card flex-1 bg-surface-container-lowest rounded-xl p-4 md:p-md border border-surface-container-highest flex flex-row items-start text-left gap-3.5 md:gap-md md:hover:-translate-y-1 transition-transform duration-300">
+                <div class="w-11 h-11 md:w-12 md:h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex-shrink-0 flex items-center justify-center md:hover:scale-110 duration-300 transition-transform">
+                    <span class="material-symbols-outlined text-[24px] md:text-headline-md">nature_people</span>
                 </div>
-                <div class="flex flex-col justify-center h-full">
-                    <h3 class="font-headline-sm font-bold text-on-surface mb-xs">Zero Emissions</h3>
+                <div class="flex flex-col justify-center min-w-0">
+                    <h3 class="font-headline-sm text-[17px] md:text-headline-sm font-bold text-on-surface mb-1">Zero Emissions</h3>
                     <p class="font-body-sm text-on-surface-variant leading-relaxed">Ride with peace of mind. Our all-electric fleet ensures your commute leaves no carbon footprint.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
-
         </div>
-        <div id="how-it-works" class="pt-20 -mt-20">
 
 <!-- Requirements & Safety -->
-<section class="py-md max-w-container-max mx-auto px-md lg:px-xl">
-<div class="mb-lg text-left w-full">
-<h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-sm">Rental Requirements & Safety</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Everything you need to know before safely hitting the road.</p>
+<section id="how-it-works" class="scroll-mt-16 md:scroll-mt-20 relative z-10 bg-surface-container-low/60 border-y border-surface-container-highest py-10 md:py-xl w-full">
+<div class="max-w-container-max mx-auto px-5 md:px-md lg:px-xl">
+<div class="mb-6 md:mb-lg text-left w-full">
+<h2 class="font-headline-md text-[24px] md:text-headline-md font-bold text-on-surface mb-1.5 md:mb-sm">Rental Requirements &amp; Safety</h2>
+<p class="font-body-sm md:font-body-md text-body-sm md:text-body-md text-on-surface-variant">Everything you need to know before safely hitting the road.</p>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 md:gap-gutter">
 <!-- Req 1 -->
-<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-md flex flex-col items-center text-center">
-<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-sm border border-surface-container-high">
-<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 0;">id_card</span>
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-4 md:p-md flex flex-row md:flex-col items-center text-left md:text-center gap-4 md:gap-0">
+<div class="w-12 h-12 md:w-16 md:h-16 bg-surface-container-low rounded-full flex items-center justify-center flex-shrink-0 md:mb-sm border border-surface-container-high">
+<span class="material-symbols-outlined text-secondary text-[24px] md:text-3xl" style="font-variation-settings: 'FILL' 0;">id_card</span>
 </div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Valid License</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">A valid local heavy motorcycle license or an recognized international driving permit is required.</p>
+<div class="min-w-0">
+<h3 class="font-headline-sm text-[17px] md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs">Valid License</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">A valid local heavy motorcycle license or a recognized international driving permit is required.</p>
+</div>
 </div>
 <!-- Req 2 -->
-<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-md flex flex-col items-center text-center">
-<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-sm border border-surface-container-high">
-<span class="material-symbols-outlined text-secondary text-3xl" style="font-variation-settings: 'FILL' 0;">cake</span>
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-4 md:p-md flex flex-row md:flex-col items-center text-left md:text-center gap-4 md:gap-0">
+<div class="w-12 h-12 md:w-16 md:h-16 bg-surface-container-low rounded-full flex items-center justify-center flex-shrink-0 md:mb-sm border border-surface-container-high">
+<span class="material-symbols-outlined text-secondary text-[24px] md:text-3xl" style="font-variation-settings: 'FILL' 0;">cake</span>
 </div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Age Limit</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Riders must be at least 18 years old. First-time renters may require additional verification.</p>
+<div class="min-w-0">
+<h3 class="font-headline-sm text-[17px] md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs">Age Limit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Riders must be at least 18 years old. First-time renters may require additional verification.</p>
+</div>
 </div>
 <!-- Req 3 -->
-<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-md flex flex-col items-center text-center">
-<div class="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center mb-sm border border-surface-container-high">
-<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 0;">sports_motorsports</span>
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-4 md:p-md flex flex-row md:flex-col items-center text-left md:text-center gap-4 md:gap-0">
+<div class="w-12 h-12 md:w-16 md:h-16 bg-surface-container-low rounded-full flex items-center justify-center flex-shrink-0 md:mb-sm border border-surface-container-high">
+<span class="material-symbols-outlined text-primary text-[24px] md:text-3xl" style="font-variation-settings: 'FILL' 0;">sports_motorsports</span>
 </div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Helmets Provided</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Safety first. Each rental vehicle comes with two sanitized, DOT-certified helmets.</p>
+<div class="min-w-0">
+<h3 class="font-headline-sm text-[17px] md:text-headline-sm font-bold text-on-surface mb-1 md:mb-xs">Helmets Provided</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Safety first. Each rental vehicle comes with two sanitized, DOT-certified helmets.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
 
-        </div>
-        <div id="locations" class="pt-20 -mt-20">
-            <div class="w-full max-w-container-max mx-auto px-md lg:px-xl py-lg lg:py-xl">
+<!-- Store Locations -->
+<section id="locations" class="scroll-mt-16 md:scroll-mt-20 relative z-10 bg-surface-container-lowest w-full">
+<div class="w-full max-w-container-max mx-auto px-5 md:px-md lg:px-xl py-10 md:py-xl">
 <!-- Header Section -->
-<div class="mb-lg text-left w-full">
-<h1 class="font-headline-md text-headline-md font-bold text-on-surface mb-sm">Store Locations</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Visit our stores for personalized service.</p>
+<div class="mb-6 md:mb-lg text-left w-full">
+<h2 class="font-headline-md text-[24px] md:text-headline-md font-bold text-on-surface mb-1.5 md:mb-sm">Store Locations</h2>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-2xl">Visit our stores for personalized service.</p>
 </div>
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
-<!-- Map & Locations -->
-<div class="lg:col-span-12 flex flex-col gap-lg">
+<div class="flex flex-col gap-5 md:gap-lg">
 <!-- Interactive Map Container -->
-<div class="relative w-full h-[400px] lg:h-[500px] bg-surface-container-low rounded-xl overflow-hidden shadow-sm border border-surface-container-highest group">
-<iframe src="https://maps.google.com/maps?q=DT租車-藍晒圖店&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen class="w-full h-full border-0"></iframe>
+<div class="relative w-full h-[240px] sm:h-[320px] lg:h-[500px] bg-surface-container-low rounded-xl overflow-hidden shadow-sm border border-surface-container-highest">
+<iframe title="DT Rental Blueprint Store Google Map" src="https://maps.google.com/maps?q=DT租車-藍晒圖店&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="100%" loading="lazy" style="border:0" allowfullscreen class="w-full h-full border-0"></iframe>
 <!-- Decorative Map UI Overlay -->
-<div class="absolute top-md left-md bg-surface-container-lowest/90 backdrop-blur-sm px-sm py-xs rounded-lg border border-surface-container-highest shadow-sm flex items-center gap-xs pointer-events-none">
-<span class="material-symbols-outlined text-[18px] text-primary">my_location</span>
+<div class="absolute top-3 left-3 md:top-md md:left-md bg-surface-container-lowest/95 backdrop-blur-sm px-2.5 py-1 md:px-sm md:py-xs rounded-lg border border-surface-container-highest shadow-sm flex items-center gap-1 pointer-events-none">
+<span class="material-symbols-outlined text-[16px] md:text-[18px] text-primary">my_location</span>
 <span class="font-label-md text-label-md text-on-surface">South District, Tainan City</span>
 </div>
 </div>
 <!-- Locations List -->
-<div class="flex flex-col gap-sm">
-<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Store Information</h2>
+<div class="flex flex-col gap-3 md:gap-sm">
+<h3 class="font-headline-md text-[20px] md:text-headline-md font-semibold text-on-surface">Store Information</h3>
 <!-- Location Card 1 -->
-<div class="bg-surface-container-lowest p-md rounded-xl border border-surface-container-highest hover:shadow-[0px_4px_20px_rgba(0,0,0,0.04)] transition-shadow duration-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-md hover:scale-[1.02] transition-transform">
-<div class="flex flex-col gap-sm">
-<div class="flex items-center gap-sm">
-<h3 class="font-headline-sm text-headline-sm text-on-surface">DT Rental - Blueprint Store</h3>
+<div class="bg-surface-container-lowest p-4 md:p-md rounded-xl border border-surface-container-highest md:hover:shadow-[0px_4px_20px_rgba(0,0,0,0.04)] transition-all duration-300 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4 md:gap-md md:hover:scale-[1.01]">
+<div class="flex flex-col gap-2.5">
+<h4 class="font-headline-sm text-[18px] md:text-headline-sm font-bold text-on-surface">DT Rental - Blueprint Store</h4>
+<div class="flex flex-col gap-1.5">
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-start gap-1.5 max-w-md">
+<span class="material-symbols-outlined text-[17px] text-secondary mt-[1px] flex-shrink-0">location_on</span>
+No. 5, Sec. 1, Yonghua Rd., South Dist., Tainan City
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 max-w-md">
+<span class="material-symbols-outlined text-[17px] text-secondary flex-shrink-0">phone</span>
+<a href="tel:062238528" class="font-medium text-on-surface hover:text-secondary underline underline-offset-2">06-223-8528</a>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 max-w-md">
+<span class="material-symbols-outlined text-[17px] text-secondary flex-shrink-0">schedule</span>
+Daily 09:00 – 21:00
+</p>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
+<a href="tel:062238528" class="sm:hidden min-h-[44px] border border-outline-variant text-on-surface font-body-sm text-body-sm font-semibold px-4 py-2.5 rounded-lg active:bg-surface-container-low transition-colors whitespace-nowrap text-center flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">call</span>Call Store
+</a>
+<a href="https://www.google.com/maps/place/DT%E7%A7%9F%E8%BB%8A-%E8%97%8D%E6%99%92%E5%9C%96%E5%BA%97/@22.9873011,120.1946596,17z" target="_blank" rel="noopener noreferrer" class="min-h-[44px] border border-secondary text-secondary font-body-sm text-body-sm font-semibold px-4 md:px-md py-2.5 md:py-sm rounded-lg hover:bg-secondary/5 active:bg-secondary/10 transition-colors whitespace-nowrap text-center flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">directions</span>Navigate
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-</div>
-<div class="flex flex-col gap-xs">
-<p class="font-body-sm text-body-sm text-on-surface-variant flex items-start gap-xs max-w-md">
-<span class="material-symbols-outlined text-[16px] text-secondary mt-[2px]">location_on</span>
-                                No. 5, Sec. 1, Yonghua Rd., South Dist., Tainan City
-                            </p>
-<p class="font-body-sm text-body-sm text-on-surface-variant flex items-start gap-xs max-w-md">
-<span class="material-symbols-outlined text-[16px] text-secondary mt-[2px]">phone</span>
-                                06-223-8528
-                            </p>
-<p class="font-body-sm text-body-sm text-on-surface-variant flex items-start gap-xs max-w-md">
-<span class="material-symbols-outlined text-[16px] text-secondary mt-[2px]">schedule</span>
-                                Daily 09:00 – 21:00
-                            </p>
-</div>
-</div>
-<a href="https://www.google.com/maps/place/DT%E7%A7%9F%E8%BB%8A-%E8%97%8D%E6%99%92%E5%9C%96%E5%BA%97/@22.9873011,120.1946596,17z" target="_blank" class="border border-secondary text-secondary font-body-sm text-body-sm font-semibold px-md py-sm rounded-lg hover:bg-secondary/5 transition-colors whitespace-nowrap w-full sm:w-auto text-center inline-block">
-                            Navigate
-                        </a>
-</div>
-</div>
-</div>
-
-</div>
-</div>
-        </div>
 <!-- Contact Section -->
-<div id="contact" class="w-full max-w-container-max mx-auto px-md lg:px-xl py-xl">
-    <div class="mb-lg text-left w-full">
-        <h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-sm">Contact Us</h2>
+<section id="contact" class="scroll-mt-16 md:scroll-mt-20 relative z-10 w-full max-w-container-max mx-auto px-5 md:px-md lg:px-xl py-10 md:py-xl">
+    <div class="mb-6 md:mb-lg text-left w-full">
+        <h2 class="font-headline-md text-[24px] md:text-headline-md font-bold text-on-surface mb-1.5 md:mb-sm">Contact Us</h2>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md lg:gap-lg max-w-6xl mx-auto">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-md lg:gap-lg max-w-6xl mx-auto">
         <!-- LINE -->
-        <a href="https://line.me/ti/p/~@dt2018" target="_blank" class="bg-surface-container-lowest border border-[#00B900] rounded-xl p-md flex flex-col items-center text-center hover:bg-[#00B900]/10 hover:-translate-y-1 transition-all duration-300">
-            <div class="w-12 h-12 bg-[#00B900] text-white rounded-full flex items-center justify-center mb-sm shadow-sm">
-                <span class="material-symbols-outlined text-[24px]">chat</span>
+        <a href="https://line.me/ti/p/~@dt2018" target="_blank" rel="noopener noreferrer" class="bg-surface-container-lowest border border-[#00B900] rounded-xl p-4 md:p-md flex flex-col items-center text-center active:scale-[0.98] md:hover:bg-[#00B900]/10 md:hover:-translate-y-1 transition-all duration-300">
+            <div class="w-11 h-11 md:w-12 md:h-12 bg-[#00B900] text-white rounded-full flex items-center justify-center mb-2.5 md:mb-sm shadow-sm">
+                <span class="material-symbols-outlined text-[22px] md:text-[24px]">chat</span>
             </div>
-            <h3 class="font-headline-sm text-on-surface mb-xs text-[18px]">Official LINE Account</h3>
-            <p class="font-body-sm text-on-surface-variant">Click to add friend for instant consultation</p>
+            <h3 class="font-headline-sm text-on-surface mb-1 text-[15px] md:text-[18px] font-bold">Official LINE</h3>
+            <p class="font-body-sm text-[12px] md:text-body-sm text-on-surface-variant">Instant chat &amp; booking</p>
         </a>
         <!-- Instagram -->
-        <a href="https://www.instagram.com/dt.tainan" target="_blank" class="bg-surface-container-lowest border border-[#E1306C] rounded-xl p-md flex flex-col items-center text-center hover:bg-[#E1306C]/10 hover:-translate-y-1 transition-all duration-300">
-            <div class="w-12 h-12 bg-gradient-to-tr from-[#F56040] via-[#E1306C] to-[#833AB4] text-white rounded-full flex items-center justify-center mb-sm shadow-sm">
-                <span class="material-symbols-outlined text-[24px]">photo_camera</span>
+        <a href="https://www.instagram.com/dt.tainan" target="_blank" rel="noopener noreferrer" class="bg-surface-container-lowest border border-[#E1306C] rounded-xl p-4 md:p-md flex flex-col items-center text-center active:scale-[0.98] md:hover:bg-[#E1306C]/10 md:hover:-translate-y-1 transition-all duration-300">
+            <div class="w-11 h-11 md:w-12 md:h-12 bg-gradient-to-tr from-[#F56040] via-[#E1306C] to-[#833AB4] text-white rounded-full flex items-center justify-center mb-2.5 md:mb-sm shadow-sm">
+                <span class="material-symbols-outlined text-[22px] md:text-[24px]">photo_camera</span>
             </div>
-            <h3 class="font-headline-sm text-on-surface mb-xs text-[18px]">Instagram</h3>
-            <p class="font-body-sm text-on-surface-variant">Follow our daily moments</p>
+            <h3 class="font-headline-sm text-on-surface mb-1 text-[15px] md:text-[18px] font-bold">Instagram</h3>
+            <p class="font-body-sm text-[12px] md:text-body-sm text-on-surface-variant">Follow our daily moments</p>
         </a>
         <!-- Facebook -->
-        <a href="https://www.facebook.com/dt.tainan" target="_blank" class="bg-surface-container-lowest border border-[#1877F2] rounded-xl p-md flex flex-col items-center text-center hover:bg-[#1877F2]/10 hover:-translate-y-1 transition-all duration-300">
-            <div class="w-12 h-12 bg-[#1877F2] text-white rounded-full flex items-center justify-center mb-sm shadow-sm">
-                <span class="material-symbols-outlined text-[24px]">thumb_up</span>
+        <a href="https://www.facebook.com/dt.tainan" target="_blank" rel="noopener noreferrer" class="bg-surface-container-lowest border border-[#1877F2] rounded-xl p-4 md:p-md flex flex-col items-center text-center active:scale-[0.98] md:hover:bg-[#1877F2]/10 md:hover:-translate-y-1 transition-all duration-300">
+            <div class="w-11 h-11 md:w-12 md:h-12 bg-[#1877F2] text-white rounded-full flex items-center justify-center mb-2.5 md:mb-sm shadow-sm">
+                <span class="material-symbols-outlined text-[22px] md:text-[24px]">thumb_up</span>
             </div>
-            <h3 class="font-headline-sm text-on-surface mb-xs text-[18px]">Facebook Fan Page</h3>
-            <p class="font-body-sm text-on-surface-variant">Follow our latest events and updates</p>
+            <h3 class="font-headline-sm text-on-surface mb-1 text-[15px] md:text-[18px] font-bold">Facebook</h3>
+            <p class="font-body-sm text-[12px] md:text-body-sm text-on-surface-variant">Latest events &amp; updates</p>
         </a>
         <!-- Phone -->
-        <a href="tel:062238528" class="bg-surface-container-lowest border border-secondary rounded-xl p-md flex flex-col items-center text-center hover:bg-secondary/10 hover:-translate-y-1 transition-all duration-300">
-            <div class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center mb-sm shadow-sm">
-                <span class="material-symbols-outlined text-[24px]">phone</span>
+        <a href="tel:062238528" class="bg-surface-container-lowest border border-secondary rounded-xl p-4 md:p-md flex flex-col items-center text-center active:scale-[0.98] md:hover:bg-secondary/10 md:hover:-translate-y-1 transition-all duration-300">
+            <div class="w-11 h-11 md:w-12 md:h-12 bg-secondary text-white rounded-full flex items-center justify-center mb-2.5 md:mb-sm shadow-sm">
+                <span class="material-symbols-outlined text-[22px] md:text-[24px]">phone</span>
             </div>
-            <h3 class="font-headline-sm text-on-surface mb-xs text-[18px]">Service Hotline</h3>
-            <p class="font-body-sm text-on-surface-variant">06-223-8528</p>
+            <h3 class="font-headline-sm text-on-surface mb-1 text-[15px] md:text-[18px] font-bold">Service Hotline</h3>
+            <p class="font-body-sm text-[12px] md:text-body-sm text-on-surface-variant">06-223-8528</p>
         </a>
     </div>
-</div>
-<div id="faq" class="pt-20 -mt-20">
+</section>
+
 <!-- FAQ Section (Accordion) -->
-<section class="max-w-container-max mx-auto px-md lg:px-xl w-full mb-lg">
-<div class="mb-lg text-left w-full">
-<h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-sm">FAQ</h2>
+<section id="faq" class="scroll-mt-16 md:scroll-mt-20 relative z-10 max-w-container-max mx-auto px-5 md:px-md lg:px-xl w-full pt-4 pb-10 md:py-xl">
+<div class="mb-6 md:mb-lg text-left w-full">
+<h2 class="font-headline-md text-[24px] md:text-headline-md font-bold text-on-surface mb-1.5 md:mb-sm">FAQ</h2>
 </div>
-<div class="flex flex-col gap-sm max-w-4xl">
+<div class="flex flex-col gap-3 md:gap-sm max-w-4xl">
 <!-- Accordion Item 1 -->
-<div class="bg-surface-container-lowest border border-surface-container-highest rounded-lg overflow-hidden transition-all duration-200">
-<button class="w-full px-md py-sm flex justify-between items-center text-left hover:bg-surface-container-low transition-colors" onclick="toggleAccordion(this)">
-<span class="font-headline-sm text-headline-sm text-on-surface text-[18px]">Do I need to pay for battery swapping?</span>
-<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300">expand_more</span>
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl overflow-hidden transition-all duration-200">
+<button type="button" aria-expanded="false" class="w-full min-h-[56px] px-4 md:px-md py-4 flex justify-between items-center gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-[16px] md:text-[18px] font-semibold text-on-surface leading-snug">Do I need to pay for battery swapping?</span>
+<span class="material-symbols-outlined text-on-surface-variant flex-shrink-0 transition-transform duration-300">expand_more</span>
 </button>
-<div class="px-md pb-sm hidden text-on-surface-variant font-body-sm text-body-sm">
-                        No, the rental fee includes unlimited battery swaps at any GoStation. You don't need to pay extra.
-                    </div>
+<div class="px-4 md:px-md pb-4 hidden text-on-surface-variant font-body-sm text-body-sm leading-relaxed border-t border-surface-container-low pt-3">
+No, the rental fee includes unlimited battery swaps at any GoStation. You don't need to pay extra.
+</div>
 </div>
 <!-- Accordion Item 2 -->
-<div class="bg-surface-container-lowest border border-surface-container-highest rounded-lg overflow-hidden transition-all duration-200">
-<button class="w-full px-md py-sm flex justify-between items-center text-left hover:bg-surface-container-low transition-colors" onclick="toggleAccordion(this)">
-<span class="font-headline-sm text-headline-sm text-on-surface text-[18px]">What documents are required for rental? What if I am a foreign traveler?</span>
-<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300">expand_more</span>
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl overflow-hidden transition-all duration-200">
+<button type="button" aria-expanded="false" class="w-full min-h-[56px] px-4 md:px-md py-4 flex justify-between items-center gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-[16px] md:text-[18px] font-semibold text-on-surface leading-snug">What documents are required for rental? What if I am a foreign traveler?</span>
+<span class="material-symbols-outlined text-on-surface-variant flex-shrink-0 transition-transform duration-300">expand_more</span>
 </button>
-<div class="px-md pb-sm hidden text-on-surface-variant font-body-sm text-body-sm">
-                        Local travelers must bring their 'heavy motorcycle license', and foreign travelers should prepare an 'International Driving Permit (Category A)'.
-                    </div>
+<div class="px-4 md:px-md pb-4 hidden text-on-surface-variant font-body-sm text-body-sm leading-relaxed border-t border-surface-container-low pt-3">
+Local travelers must bring their heavy motorcycle license, and foreign travelers should prepare an International Driving Permit (Category A).
+</div>
 </div>
 <!-- Accordion Item 3 -->
-<div class="bg-surface-container-lowest border border-surface-container-highest rounded-lg overflow-hidden transition-all duration-200">
-<button class="w-full px-md py-sm flex justify-between items-center text-left hover:bg-surface-container-low transition-colors" onclick="toggleAccordion(this)">
-<span class="font-headline-sm text-headline-sm text-on-surface text-[18px]">Can I park anywhere?</span>
-<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-300">expand_more</span>
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-xl overflow-hidden transition-all duration-200">
+<button type="button" aria-expanded="false" class="w-full min-h-[56px] px-4 md:px-md py-4 flex justify-between items-center gap-3 text-left hover:bg-surface-container-low active:bg-surface-container transition-colors" onclick="toggleAccordion(this)">
+<span class="font-headline-sm text-[16px] md:text-[18px] font-semibold text-on-surface leading-snug">Can I park anywhere?</span>
+<span class="material-symbols-outlined text-on-surface-variant flex-shrink-0 transition-transform duration-300">expand_more</span>
 </button>
-<div class="px-md pb-sm hidden text-on-surface-variant font-body-sm text-body-sm">
-                        You must park the vehicle in designated legal motorcycle parking spots. Most areas in Tainan charge for parking from 08:00 to 22:00.
-                    </div>
+<div class="px-4 md:px-md pb-4 hidden text-on-surface-variant font-body-sm text-body-sm leading-relaxed border-t border-surface-container-low pt-3">
+You must park the vehicle in designated legal motorcycle parking spots. Most areas in Tainan charge for parking from 08:00 to 22:00.
 </div>
 </div>
-<script>
-                function toggleAccordion(button) {
-                    const content = button.nextElementSibling;
-                    const icon = button.querySelector('.material-symbols-outlined');
-                    
-                    if (content.classList.contains('hidden')) {
-                        content.classList.remove('hidden');
-                        icon.style.transform = 'rotate(180deg)';
-                    } else {
-                        content.classList.add('hidden');
-                        icon.style.transform = 'rotate(0deg)';
-                    }
-                }
-            </script>
+</div>
 </section>
-</div>
     </main>
-    <footer class="bg-surface-container-low dark:bg-surface-dim font-body-sm text-body-sm border-t border-surface-container-highest dark:border-outline-variant w-full">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-md px-md lg:px-xl py-lg w-full max-w-container-max mx-auto">
+
+    <footer class="relative z-10 bg-surface-container-low dark:bg-surface-dim font-body-sm text-body-sm border-t border-surface-container-highest dark:border-outline-variant w-full pb-24 md:pb-0">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-md px-5 md:px-md lg:px-xl py-8 md:py-lg w-full max-w-container-max mx-auto">
 <!-- Brand & Copyright -->
-<div class="flex flex-col space-y-sm">
+<div class="flex flex-col space-y-2">
 <span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed">
-                    DT Rental
-                </span>
-<p class="text-secondary dark:text-secondary-fixed opacity-80 hover:opacity-100 duration-200 transition-opacity">
-                    © 2018 DT Rental.
-                </p>
+DT Rental · Blueprint Store
+</span>
+<p class="text-on-surface-variant leading-relaxed">
+No. 5, Sec. 1, Yonghua Rd., South Dist., Tainan City<br>
+Daily 09:00 – 21:00
+</p>
+<p class="text-secondary dark:text-secondary-fixed opacity-80 pt-1">
+© 2018 DT Rental.
+</p>
 </div>
-<!-- Links Column 1 -->
-<div class="flex flex-col space-y-sm">
-<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed hover:underline transition-all" href="#">Terms of Service</a>
-<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed hover:underline transition-all" href="#">Privacy Policy</a>
-<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed hover:underline transition-all" href="#">Contact Us</a>
+<!-- Quick Nav -->
+<div class="flex flex-col space-y-2.5">
+<span class="font-semibold text-on-surface mb-0.5">Quick Links</span>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#pricing">Pricing</a>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#models">Fleet</a>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#locations">Store Locations</a>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all" href="#faq">FAQ</a>
 </div>
-<!-- Links Column 2 -->
-<div class="flex flex-col space-y-sm">
-<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed hover:underline transition-all" href="#">Support</a>
-<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed hover:underline transition-all" href="#">Sustainability</a>
-<a class="text-on-surface-variant dark:text-surface-variant hover:text-secondary dark:hover:text-secondary-fixed hover:underline transition-all" href="#">Careers</a>
+<!-- Direct Connect -->
+<div class="flex flex-col space-y-2.5">
+<span class="font-semibold text-on-surface mb-0.5">Connect</span>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all" href="https://line.me/ti/p/~@dt2018" target="_blank" rel="noopener noreferrer">Book via LINE (@dt2018)</a>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all" href="tel:062238528">Phone: 06-223-8528</a>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all" href="https://www.google.com/maps/place/DT%E7%A7%9F%E8%BB%8A-%E8%97%8D%E6%99%92%E5%9C%96%E5%BA%97/@22.9873011,120.1946596,17z" target="_blank" rel="noopener noreferrer">Google Maps Directions</a>
 </div>
 </div>
 </footer>
+
+<!-- Mobile Sticky Bottom CTA Bar -->
+<div id="mobile-bottom-bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md border-t border-surface-container-highest px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+<div class="flex items-center gap-2 max-w-md mx-auto">
+<a href="tel:062238528" class="min-w-[60px] min-h-[46px] flex flex-col items-center justify-center rounded-xl border border-outline-variant text-on-surface bg-surface-container-lowest active:bg-surface-container-low px-2">
+<span class="material-symbols-outlined text-[19px] text-secondary leading-none">call</span>
+<span class="text-[11px] font-semibold mt-0.5 leading-none">Call</span>
+</a>
+<a href="https://www.google.com/maps/place/DT%E7%A7%9F%E8%BB%8A-%E8%97%8D%E6%99%92%E5%9C%96%E5%BA%97/@22.9873011,120.1946596,17z" target="_blank" rel="noopener noreferrer" class="min-w-[60px] min-h-[46px] flex flex-col items-center justify-center rounded-xl border border-outline-variant text-on-surface bg-surface-container-lowest active:bg-surface-container-low px-2">
+<span class="material-symbols-outlined text-[19px] text-secondary leading-none">directions</span>
+<span class="text-[11px] font-semibold mt-0.5 leading-none">Map</span>
+</a>
+<a href="https://line.me/ti/p/~@dt2018" target="_blank" rel="noopener noreferrer" class="flex-1 min-h-[46px] flex items-center justify-center gap-1.5 rounded-xl bg-primary text-on-primary font-bold text-[15px] shadow-sm active:opacity-90 px-4">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+Book via LINE
+</a>
+</div>
+</div>
+
 <script>
+function toggleMobileMenu() {
+    const menu = document.getElementById("mobile-menu");
+    const backdrop = document.getElementById("mobile-menu-backdrop");
+    const btn = document.getElementById("mobile-menu-btn");
+    const icon = document.getElementById("mobile-menu-icon");
+    const isHidden = menu.classList.contains("hidden");
+
+    menu.classList.toggle("hidden", !isHidden);
+    backdrop.classList.toggle("hidden", !isHidden);
+    btn.setAttribute("aria-expanded", String(isHidden));
+    icon.textContent = isHidden ? "close" : "menu";
+}
+
+function closeMobileMenu() {
+    const menu = document.getElementById("mobile-menu");
+    const backdrop = document.getElementById("mobile-menu-backdrop");
+    const btn = document.getElementById("mobile-menu-btn");
+    const icon = document.getElementById("mobile-menu-icon");
+    if (!menu || menu.classList.contains("hidden")) return;
+
+    menu.classList.add("hidden");
+    backdrop.classList.add("hidden");
+    btn.setAttribute("aria-expanded", "false");
+    icon.textContent = "menu";
+}
+
+function toggleAccordion(button) {
+    const content = button.nextElementSibling;
+    const icon = button.querySelector('.material-symbols-outlined');
+    const isOpen = !content.classList.contains('hidden');
+
+    if (isOpen) {
+        content.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+        button.setAttribute('aria-expanded', 'false');
+    } else {
+        content.classList.remove('hidden');
+        icon.style.transform = 'rotate(180deg)';
+        button.setAttribute('aria-expanded', 'true');
+    }
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMobileMenu();
+});
+
 document.addEventListener("DOMContentLoaded", () => {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -607,10 +754,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05 });
 
     document.querySelectorAll(".slide-card").forEach((card, index) => {
-        card.style.animationDelay = `${index * 0.15}s`;
+        card.style.animationDelay = `${index * 0.12}s`;
         observer.observe(card);
     });
 });
